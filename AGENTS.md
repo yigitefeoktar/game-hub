@@ -39,10 +39,10 @@
 
 - `ALL_GAMES` in `src/App.tsx` is the catalogue source. The site filters the existing
   sort into **My Best Games** and **My First Games**, without duplicates. Games with
-  `recommendationOrder` show a bright orange **Best** badge with the same transparent
-  background and border opacity as the other tags, in place of their
-  visible release status (in the grid and hero), and sort first by that
-  number (Ricochet Arena: 1, War of Planets: 2), followed by status and title.
+  `recommendationOrder` show **Top Pick** in place of their release status.
+  The grid uses an orange badge, and the hero uses the same muted grey text
+  style for every tag. Recommended games sort first by recommendation order
+  (Ricochet Arena: 1, War of Planets: 2), followed by status and title.
   The latter contains Neon Drift, Toy Box, Gemini Clash, and React Chess.
 - Original React Chess is a fixed static archive at `/games/react-chess-original/`,
   deployed with this repository's `main`, with no backend or API credentials.

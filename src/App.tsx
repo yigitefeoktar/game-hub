@@ -4,6 +4,8 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import HOW_TO_START_VIBE_CODING from './how-to-start-vibe-coding.txt?raw';
 import GameExitControl from './GameExitControl';
 
+const TOP_PICK_LABEL = 'Top Pick';
+
 // --- MOCK DATA ---
 // Replace the gameUrls with your actual game links, and icons with your own artwork.
 const FEATURED_GAME = {
@@ -663,11 +665,9 @@ export default function App() {
               <img src={activeHero.iconUrl} alt="icon" className="w-6 h-6 rounded-md shadow-sm" />
               <span className="text-xs font-semibold uppercase tracking-wider text-white/80">{activeHero.subtitle}</span>
               <span className="text-xs font-semibold text-white/40">•</span>
-              {'recommendationOrder' in activeHero ? (
-                <BestBadge />
-              ) : (
-                <span className="text-xs font-semibold text-white/60">{activeHero.tag}</span>
-              )}
+              <span className="text-xs font-semibold text-white/60">
+                {'recommendationOrder' in activeHero ? TOP_PICK_LABEL : activeHero.tag}
+              </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-2 max-w-full md:max-w-md lg:max-w-xl">{activeHero.title}</h2>
             <p className="text-sm md:text-base text-white/70 mb-6 max-w-full md:max-w-sm lg:max-w-md">{activeHero.description}</p>
@@ -1381,10 +1381,12 @@ function getStatusClass(status: string) {
   }
 }
 
-function BestBadge() {
+const GAME_CARD_BADGE_CLASS = 'inline-flex max-w-full items-center justify-center rounded-full border px-2 pt-px pb-[3px] text-[10px] font-semibold leading-tight md:text-[11px]';
+
+function TopPickBadge() {
   return (
-    <span className="inline-flex max-w-full items-center justify-center rounded-full border border-orange-300/20 bg-orange-400/12 px-2 py-0.5 text-[10px] font-semibold leading-tight text-orange-400 md:text-[11px]">
-      Best
+    <span className={`${GAME_CARD_BADGE_CLASS} border-orange-300/20 bg-orange-400/12 text-orange-400`}>
+      {TOP_PICK_LABEL}
     </span>
   );
 }
@@ -1427,10 +1429,10 @@ function GameGrid({ games, onPlay }: { games: any[], onPlay: (game: any) => void
           <span className={`block w-full truncate font-medium text-[11px] leading-tight md:text-sm ${isComingSoon ? 'opacity-65' : 'opacity-90 group-hover:opacity-100'}`}>{game.title}</span>
           {game.recommendationOrder != null ? (
             <span className="mt-1 flex max-w-full justify-center">
-              <BestBadge />
+              <TopPickBadge />
             </span>
           ) : game.status ? (
-            <span className={`mt-1 inline-flex max-w-full items-center justify-center rounded-full border px-2 py-0.5 text-[10px] md:text-[11px] font-semibold leading-tight ${getStatusClass(game.status)}`}>
+            <span className={`mt-1 ${GAME_CARD_BADGE_CLASS} ${getStatusClass(game.status)}`}>
               {game.status}
             </span>
           ) : null}
