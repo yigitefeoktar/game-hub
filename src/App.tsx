@@ -65,6 +65,7 @@ const ALL_GAMES = [
   { id: 'growth-arena', title: 'Growth Arena', iconUrl: '/icons/growth-arena.png', gameUrl: 'https://arena-growth-io.vercel.app/', status: 'Coming Soon' },
   { id: 'ability-chess', title: 'Ability Chess', iconUrl: '/icons/ability-chess-transfer.webp', gameUrl: 'https://ability-chess.vercel.app/', status: 'Live' },
   { id: 'roadstar-racer', title: 'Roadstar Racer', iconUrl: '/icons/roadstar-racer.png', gameUrl: 'https://roadstar-racer.vercel.app/', status: 'Beta' },
+  { id: 'war-of-pixels', title: 'War of Pixels', iconUrl: '/icons/war-of-pixels.png', gameUrl: 'https://war-of-pixels.vercel.app/', status: 'Prototype' },
 ];
 
 const STATUS_ORDER: Record<string, number> = {
@@ -90,7 +91,7 @@ const SORTED_GAMES = [...ALL_GAMES].sort((a, b) => {
   return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' });
 });
 
-const FIRST_GAME_IDS = new Set(['neon-drift', 'toy-box', 'gemini-clash-village', 'react-chess']);
+const FIRST_GAME_IDS = new Set(['neon-drift', 'toy-box', 'gemini-clash-village', 'react-chess', 'war-of-pixels']);
 const BEST_GAMES = SORTED_GAMES.filter((game) => !FIRST_GAME_IDS.has(game.id));
 const FIRST_GAMES = SORTED_GAMES.filter((game) => FIRST_GAME_IDS.has(game.id));
 

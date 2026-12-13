@@ -43,7 +43,8 @@
   The grid uses an orange badge, and the hero uses the same muted grey text
   style for every tag. Recommended games sort first by recommendation order
   (Ricochet Arena: 1, War of Planets: 2), followed by status and title.
-  The latter contains Neon Drift, Toy Box, Gemini Clash, and React Chess.
+  The latter contains Neon Drift, Toy Box, Gemini Clash, React Chess, and War of
+  Pixels.
 - Original React Chess is a fixed static archive at `/games/react-chess-original/`,
   deployed with this repository's `main`, with no backend or API credentials.
   See `docs/react-chess-original.md` for its original GitHub SHA, reproducible build,
